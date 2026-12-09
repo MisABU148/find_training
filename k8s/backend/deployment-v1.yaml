@@ -1,16 +1,18 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: backend
+  name: backend-v1
 spec:
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels:
       app: backend
+      version: "1.0"
   template:
     metadata:
       labels:
         app: backend
+        version: "1.0"
       annotations:
         prometheus.io/scrape: "true"
         prometheus.io/port: "8080"
@@ -71,11 +73,13 @@ spec:
                 secretKeyRef:
                   name: postgres-secret
                   key: password
+            - name: APP_VERSION
+              value: v1.0.0
           startupProbe:
             tcpSocket:
               port: 8080
             periodSeconds: 5
-            failureThreshold: 30
+            failureThreshold: 90
           readinessProbe:
             tcpSocket:
               port: 8080
