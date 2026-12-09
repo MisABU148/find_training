@@ -48,13 +48,24 @@ logging:
         name: ${APP_NAME:find_trining}
 
 management:
+  info:
+    env:
+      enabled: true
+  endpoint:
+    health:
+      probes:
+        enabled: true
   endpoints:
     web:
       exposure:
-        include: health,prometheus
+        include: health,info,prometheus
   metrics:
     distribution:
       percentiles-histogram:
         http.server.requests: true
       slo:
         http.server.requests: 100ms,500ms,1s,2s
+
+info:
+  app:
+    version: ${APP_VERSION:unknown}
